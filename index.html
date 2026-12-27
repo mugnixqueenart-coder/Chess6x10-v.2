@@ -70,4 +70,120 @@ document.getElementById("reset").onclick=()=>{board=initial.slice();turn="w";sel
 document.getElementById("undo").onclick=()=>{if(!history.length||busy)return;let h=history.pop();board=h.board;turn=h.turn;logs=h.logs;over=h.over;if(mode==="bot"&&turn==="b"&&history.length){h=history.pop();board=h.board;turn=h.turn;logs=h.logs;over=h.over;}selected=-1;legal=[];render();};
 document.querySelectorAll(".tab").forEach(b=>b.onclick=()=>{mode=b.dataset.mode;document.querySelectorAll(".tab").forEach(x=>x.classList.toggle("active",x===b));document.getElementById("levelBox").classList.toggle("hidden",mode!=="bot");document.getElementById("reset").click();});
 render();
-</script></body></html>
+</script>
+
+<style>
+.update23 {
+  margin: 25px auto;
+  padding: 22px;
+  max-width: 650px;
+  border: 2px solid #8b5cf6;
+  border-radius: 18px;
+  background: linear-gradient(135deg, #171329, #242044);
+  color: white;
+  font-family: Arial, sans-serif;
+  box-shadow: 0 0 18px #8b5cf655;
+}
+
+.update23 h2 {
+  color: #c4b5fd;
+  margin-top: 0;
+}
+
+.update23 .version {
+  color: #a78bfa;
+  font-weight: bold;
+  letter-spacing: 2px;
+}
+
+.update23 .coming {
+  display: inline-block;
+  padding: 6px 12px;
+  background: #7c3aed;
+  border-radius: 20px;
+  font-size: 12px;
+  font-weight: bold;
+}
+
+.update23 details {
+  margin-top: 18px;
+}
+
+.update23 summary {
+  cursor: pointer;
+  padding: 12px;
+  background: #37305b;
+  border-radius: 10px;
+  font-weight: bold;
+}
+
+.update23 .features {
+  padding: 12px;
+  line-height: 1.8;
+}
+
+.update23 .feature {
+  padding: 12px;
+  margin: 10px 0;
+  background: #ffffff10;
+  border-radius: 10px;
+}
+
+.update23 .footer {
+  margin-top: 20px;
+  color: #c4b5fd;
+  text-align: center;
+  font-size: 13px;
+}
+</style>
+
+<div class="update23">
+  <div class="version">CHESS6x10 • DEVELOPMENT</div>
+  <h2>🚀 UPDATE v2.3</h2>
+  <span class="coming">COMING SOON</span>
+
+  <p>The next evolution of Chess6x10 is coming!</p>
+
+  <details>
+    <summary>🔒 Buka Spoiler Update v2.3</summary>
+
+    <div class="features">
+      <div class="feature">
+        🧠 <b>CHESS COACH</b>
+        <ul>
+          <li>Analisis pertandingan otomatis</li>
+          <li>Brilliant, Best, Excellent, Good</li>
+          <li>Inaccuracy, Mistake, Blunder</li>
+          <li>Rekomendasi langkah terbaik</li>
+          <li>Deteksi ancaman Raja</li>
+        </ul>
+      </div>
+
+      <div class="feature">
+        🎨 <b>CUSTOM PIECES</b>
+        <ul>
+          <li>Membuat bidak sendiri</li>
+          <li>Desain bidak khusus</li>
+          <li>Variasi bidak Chess6x10</li>
+        </ul>
+      </div>
+
+      <div class="feature">
+        🤖 <b>VS BOT</b>
+        <ul>
+          <li>Easy</li>
+          <li>Medium</li>
+          <li>Hard</li>
+          <li>Extreme</li>
+          <li>Impossible</li>
+        </ul>
+      </div>
+    </div>
+  </details>
+
+  <div class="footer">
+    ♟️ CHESS6x10 v2.3<br>
+    Created by Mugni
+  </div>
+</div>
+</body></html>
