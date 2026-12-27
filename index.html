@@ -1,30 +1,32 @@
 <!doctype html>
 <html lang="id">
 <head>
-<meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
-<title>Chess6x10 by Mugni — VS Bot</title>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Chess6x10 v2.3 — Mugni</title>
 <style>
 :root{--bg:#101326;--panel:#202642;--line:#46527c;--accent:#a894ff;--text:#f4f2ff;--muted:#b9bfd8}
 *{box-sizing:border-box}body{margin:0;background:radial-gradient(ellipse at top,#34345d,#101326 58%);color:var(--text);font:15px/1.5 system-ui,sans-serif}
-main{max-width:980px;margin:auto;padding:22px 14px 45px}header{padding:12px 4px 20px;border-bottom:1px solid var(--line)}
-h1{font-size:clamp(2.4rem,9vw,4.5rem);line-height:1;margin:8px 0}h1 span{color:var(--accent)}.muted{color:var(--muted)}
-nav,.controls,.modes{display:flex;gap:8px;flex-wrap:wrap;margin:16px 0}
+main{max-width:1050px;margin:auto;padding:20px 14px 45px}header{padding:12px 4px 20px;border-bottom:1px solid var(--line)}
+h1{font-size:clamp(2.3rem,9vw,4.3rem);line-height:1;margin:8px 0}h1 span{color:var(--accent)}.muted{color:var(--muted)}
+nav,.controls,.modes,.row{display:flex;gap:8px;flex-wrap:wrap;margin:14px 0}
 button,select{font:inherit}.tab,.action,select{border:1px solid var(--line);border-radius:11px;background:#1a1f36;color:var(--text);padding:10px 13px}
-.tab.active,.action{background:#6654a8;border-color:#a99bff;cursor:pointer;font-weight:750}
-.action.secondary{background:transparent}.tab{cursor:pointer}.panel{background:linear-gradient(150deg,#202642,#191e35);border:1px solid var(--line);border-radius:18px;padding:15px}
-.layout{display:grid;grid-template-columns:minmax(0,600px) minmax(220px,1fr);gap:15px;align-items:start}
+.tab.active,.action{background:#6654a8;border-color:#a99bff;cursor:pointer;font-weight:750}.action.secondary,.tab{background:#1a1f36}.tab{cursor:pointer}
+.panel{background:linear-gradient(150deg,#202642,#191e35);border:1px solid var(--line);border-radius:18px;padding:15px;margin:12px 0}
+.layout{display:grid;grid-template-columns:minmax(0,610px) minmax(240px,1fr);gap:15px;align-items:start}
 .files{display:grid;grid-template-columns:repeat(6,1fr);margin-left:26px;text-align:center;color:var(--muted)}
 .boardrow{display:grid;grid-template-columns:22px 1fr;gap:4px}.ranks{display:grid;grid-template-rows:repeat(10,1fr);align-items:center;text-align:center;color:var(--muted)}
 .board{display:grid;grid-template-columns:repeat(6,1fr);grid-template-rows:repeat(10,1fr);aspect-ratio:6/10;border:4px solid #414b70;border-radius:8px;overflow:hidden}
-.square{border:0;border-radius:0;min-width:0;display:grid;place-items:center;position:relative;padding:0;font-size:clamp(22px,6vw,44px);cursor:pointer}
-.light{background:#eee5d5}.dark{background:#6e7896}.selected{box-shadow:inset 0 0 0 4px #f2cb68}.target:after{content:"";width:22%;height:22%;border-radius:50%;background:#222b;position:absolute}.capture:after{content:"";position:absolute;inset:3px;border:4px solid #d95d73;border-radius:50%}
+.square{border:0;border-radius:0;min-width:0;display:grid;place-items:center;position:relative;padding:0;font-size:clamp(22px,6vw,45px);cursor:pointer}
+.light{background:#eee5d5}.dark{background:#6e7896}.selected{box-shadow:inset 0 0 0 4px #f2cb68}.target:after{content:"";width:22%;height:22%;border-radius:50%;background:#173d2b99;position:absolute}.capture:after{content:"";position:absolute;inset:3px;border:4px solid #d95d73;border-radius:50%}
 .white{color:white;text-shadow:1px 1px 2px #171727}.black{color:#171727;text-shadow:0 1px 1px #fff8}
-.status{font-weight:800;color:#f0c978;margin:12px 0}.log{max-height:220px;overflow:auto;background:#14192c;border-radius:10px;padding:10px;white-space:pre-wrap;font-family:monospace}
-.hidden{display:none}.level{display:flex;gap:8px;align-items:center;flex-wrap:wrap;margin:10px 0}
-@media(max-width:760px){.layout{grid-template-columns:1fr}.square{font-size:clamp(20px,7vw,40px)}}
-</style></head>
+.status{font-weight:800;color:#f0c978;margin:12px 0}.log{max-height:230px;overflow:auto;background:#14192c;border-radius:10px;padding:10px;white-space:pre-wrap;font-family:monospace}
+.hidden{display:none}.level{display:flex;gap:8px;align-items:center;flex-wrap:wrap;margin:10px 0}.small{font-size:13px}.coach-result{padding:10px;border-radius:10px;background:#14192c;margin:8px 0}.pill{display:inline-block;padding:3px 9px;border-radius:20px;background:#55458e;margin-right:6px;font-weight:700}
+@media(max-width:800px){.layout{grid-template-columns:1fr}.square{font-size:clamp(20px,7vw,40px)}}
+</style>
+</head>
 <body><main>
-<header><div class="muted">VARIAN CATUR ORISINAL · UPDATE 2.1</div><h1>CHESS<span>6×10</span></h1><div class="muted">by Mugni · 6 kolom × 10 baris · 12 bidak per pemain</div></header>
+<header><div class="muted">VARIAN CATUR ORISINAL · VERSION 2.3</div><h1>CHESS<span>6×10</span></h1><div class="muted">by Mugni · 6 kolom × 10 baris · 12 bidak per pemain</div></header>
 <nav><button class="tab active" data-mode="bot">VS Bot</button><button class="tab" data-mode="pvp">Dua Pemain</button></nav>
 <section class="panel">
 <div class="level" id="levelBox"><b>Level Bot:</b><select id="level"><option value="1">Easy</option><option value="2">Medium</option><option value="3">Hard</option><option value="4">Extreme</option><option value="5">Impossible</option></select><span class="muted">Putih = Kamu · Hitam = Bot</span></div>
@@ -32,158 +34,120 @@ button,select{font:inherit}.tab,.action,select{border:1px solid var(--line);bord
 <div class="files"><span>A</span><span>B</span><span>C</span><span>D</span><span>E</span><span>F</span></div>
 <div class="boardrow"><div class="ranks"><span>10</span><span>9</span><span>8</span><span>7</span><span>6</span><span>5</span><span>4</span><span>3</span><span>2</span><span>1</span></div><div id="board" class="board"></div></div>
 <div id="status" class="status">Giliran Putih</div><div id="hint" class="muted">Pilih bidak putih, lalu kotak tujuan.</div>
-<div class="controls"><button class="action secondary" id="undo">↶ Urungkan</button><button class="action secondary" id="reset">Mulai ulang</button></div>
-</div><aside><h3>Riwayat Langkah</h3><div id="log" class="log">Belum ada langkah.</div><p class="muted">Bot bermain sebagai Hitam dan otomatis membalas langkahmu. Raja harus dimakan untuk menang.</p></aside></div>
+<div class="controls"><button class="action secondary" id="undo">↶ Urungkan</button><button class="action secondary" id="reset">Mulai ulang</button><button class="action" id="analyze">🧠 Coach: Analisis</button></div>
+</div><aside><h3>Riwayat Langkah</h3><div id="log" class="log">Belum ada langkah.</div><h3>Chess Coach</h3><div id="coach" class="coach-result">Selesaikan beberapa langkah, lalu tekan Analisis untuk mendapat evaluasi.</div>
+<div class="level"><label for="pieceStyle">Gaya bidak:</label><select id="pieceStyle"><option value="classic">Klasik</option><option value="symbols">Simbol alternatif</option><option value="letters">Huruf</option></select></div>
+<p class="muted small">Raja harus dimakan untuk menang. Tidak ada skak atau skakmat. Prajurit promosi menjadi Knight atau Archer.</p></aside></div>
 </section>
-<p class="muted">Aturan bidak: Prajurit maju 1 dan makan diagonal; Raja 1 petak segala arah; Ratu = Ratu + Knight; Archer = Ratu standar; Knight = Rook standar. Promosi Prajurit: Knight atau Archer.</p>
+<p class="muted small">Aturan: Prajurit maju 1 dan makan diagonal; Raja 1 petak segala arah; Ratu = gerakan Ratu standar + lompatan Knight; Archer = gerakan Ratu standar; Knight = gerakan Rook standar. Hasil seri jika hanya dua Raja tersisa.</p>
 </main>
 <script>
-const glyph={K:"♔",Q:"♕",A:"♗",N:"♜",P:"♟",k:"♚",q:"♛",a:"♝",n:"♜",p:"♟"};
+"use strict";
+const files="ABCDEF";
+const glyphs={
+ classic:{K:"♔",Q:"♕",A:"♗",N:"♜",P:"♟",k:"♚",q:"♛",a:"♝",n:"♜",p:"♟"},
+ symbols:{K:"♔",Q:"✦",A:"◆",N:"▤",P:"●",k:"♚",q:"✧",a:"◇",n:"▥",p:"○"},
+ letters:{K:"K",Q:"Q",A:"A",N:"N",P:"P",k:"K",q:"Q",a:"A",n:"N",p:"P"}
+};
 const initial=[..."anqkna",..."pppppp",...Array(36).fill("."),..."PPPPPP",..."ANQKNA"];
-let board=initial.slice(),turn="w",mode="bot",selected=-1,legal=[],history=[],logs=[],over=false,busy=false;
-const files="ABCDEF",idx=(r,c)=>r*6+c,rc=i=>[Math.floor(i/6),i%6],coord=i=>files[rc(i)[1]]+(10-rc(i)[0]),side=p=>p==="."?null:(p===p.toUpperCase()?"w":"b"),inside=(r,c)=>r>=0&&r<10&&c>=0&&c<6;
+let board=initial.slice(),turn="w",mode="bot",selected=-1,legal=[],history=[],logs=[],records=[],over=false,busy=false;
+const idx=(r,c)=>r*6+c,rc=i=>[Math.floor(i/6),i%6],coord=i=>files[rc(i)[1]]+(10-rc(i)[0]),side=p=>p==="."?null:(p===p.toUpperCase()?"w":"b"),inside=(r,c)=>r>=0&&r<10&&c>=0&&c<6;
 const qdirs=[[-1,0],[1,0],[0,-1],[0,1],[-1,-1],[-1,1],[1,-1],[1,1]],rdirs=[[-1,0],[1,0],[0,-1],[0,1]],jumps=[[-2,-1],[-2,1],[-1,-2],[-1,2],[1,-2],[1,2],[2,-1],[2,1]];
-function moves(b,from,s){let p=b[from],k=p.toUpperCase(),[r,c]=rc(from),out=[];
-function ray(ds){for(let [dr,dc] of ds){let y=r+dr,x=c+dc;while(inside(y,x)){let t=idx(y,x);if(side(b[t])===s)break;out.push(t);if(b[t]!==".")break;y+=dr;x+=dc;}}}
-if(k==="P"){let d=s==="w"?-1:1,y=r+d;if(inside(y,c)&&b[idx(y,c)]===".")out.push(idx(y,c));for(let dc of [-1,1])if(inside(y,c+dc)&&side(b[idx(y,c+dc)])===(s==="w"?"b":"w"))out.push(idx(y+d,c+dc));}
-if(k==="K"){for(let [dr,dc] of qdirs){let y=r+dr,x=c+dc;if(inside(y,x)&&side(b[idx(y,x)])!==s)out.push(idx(y,x));}}
-if(k==="A")ray(qdirs);if(k==="N")ray(rdirs);
-if(k==="Q"){ray(qdirs);for(let [dr,dc] of jumps){let y=r+dr,x=c+dc;if(inside(y,x)&&side(b[idx(y,x)])!==s)out.push(idx(y,x));}}
-return [...new Set(out)];
-}
-function allMoves(b,s){let a=[];for(let i=0;i<60;i++)if(side(b[i])===s)for(let t of moves(b,i,s))a.push([i,t]);return a;}
-function render(){let el=document.getElementById("board");el.innerHTML="";for(let i=0;i<60;i++){let [r,c]=rc(i),x=document.createElement("button");x.className="square "+((r+c)%2?"dark":"light");if(i===selected)x.classList.add("selected");if(legal.includes(i))x.classList.add(board[i]==="."?"target":"capture");if(board[i]!==".")x.innerHTML='<span class="'+(side(board[i])==="w"?"white":"black")+'">'+glyph[board[i]]+'</span>';x.onclick=()=>tap(i);el.append(x);}
-document.getElementById("status").textContent=over?"Permainan selesai":busy?"Bot sedang berpikir…":`Giliran ${turn==="w"?"Putih":"Hitam"}`;
-document.getElementById("hint").textContent=over?"Tekan Mulai ulang untuk bermain lagi.":busy?"Bot sedang memilih langkah.":"Pilih bidak, lalu pilih kotak tujuan.";
-document.getElementById("log").textContent=logs.join("\n")||"Belum ada langkah.";document.getElementById("undo").disabled=!history.length||busy;}
-function snapshot(){history.push({board:board.slice(),turn,logs:logs.slice(),over});}
-function apply(from,to,s,record=true){let p=board[from],capt=board[to];board[to]=p;board[from]=".";let [r]=rc(to);if(p.toUpperCase()==="P"&&((s==="w"&&r===0)||(s==="b"&&r===9)))board[to]=s==="w"?"N":"n";if(record){logs.push((logs.length+1)+". "+(p.toUpperCase()==="P"?"":p.toUpperCase())+(capt!=="."?"x":"")+coord(to)+(capt.toUpperCase()==="K"?"#":""));}if(capt.toUpperCase()==="K")over=true;let kings=board.filter(x=>x==="K"||x==="k").length,others=board.filter(x=>x!=="."&&x.toUpperCase()!=="K").length;if(kings===2&&others===0){over=true;logs.push("Hasil: + (seri)");}}
-function tap(i){if(over||busy||(mode==="bot"&&turn==="b"))return;if(selected>=0&&legal.includes(i)){snapshot();apply(selected,i,"w");turn="b";selected=-1;legal=[];render();if(!over&&mode==="bot")setTimeout(botMove,120);else if(!over){turn="b";render();}return;}if(side(board[i])===turn){selected=i;legal=moves(board,i,turn);}else{selected=-1;legal=[];}render();}
 const value={P:100,N:500,A:650,Q:900,K:20000};
-function evaluate(b){let score=0;for(let p of b)if(p!==".")score+=(side(p)==="b"?1:-1)*(value[p.toUpperCase()]||0);return score;}
-function search(b,s,depth,alpha,beta){let ms=allMoves(b,s);if(depth===0||!ms.length)return evaluate(b);let max=s==="b",best=max?-Infinity:Infinity;for(let [f,t] of ms){let nb=b.slice(),cap=nb[t];nb[t]=nb[f];nb[f]=".";let [r]=rc(t);if(nb[t].toUpperCase()==="P"&&((s==="b"&&r===9)||(s==="w"&&r===0)))nb[t]=s==="b"?"n":"N";let score=cap.toUpperCase()==="K"?(max?99999:-99999):search(nb,s==="b"?"w":"b",depth-1,alpha,beta);if(max){best=Math.max(best,score);alpha=Math.max(alpha,best);}else{best=Math.min(best,score);beta=Math.min(beta,best);}if(beta<=alpha)break;}return best;}
-function botMove(){if(over||mode!=="bot")return;busy=true;render();setTimeout(()=>{let level=+document.getElementById("level").value,ms=allMoves(board,"b");if(!ms.length){busy=false;over=true;render();return;}let depth=[1,1,2,2,3,3][level],chosen=null,best=-Infinity,ranked=[];
-for(let [f,t] of ms){let nb=board.slice(),cap=nb[t];nb[t]=nb[f];nb[f]=".";let [r]=rc(t);if(nb[t].toUpperCase()==="P"&&r===9)nb[t]="n";let score=cap.toUpperCase()==="K"?99999:search(nb,"w",depth-1,-Infinity,Infinity);if(level<=2)score+=Math.random()*(level===1?700:220);ranked.push({f,t,score});}
-ranked.sort((a,b)=>b.score-a.score);let pool=level===1?ranked.slice(0,Math.min(7,ranked.length)):level===2?ranked.slice(0,Math.min(3,ranked.length)):[ranked[0]];chosen=pool[Math.floor(Math.random()*pool.length)];
-snapshot();apply(chosen.f,chosen.t,"b");turn="w";busy=false;render();},180);}
-document.getElementById("reset").onclick=()=>{board=initial.slice();turn="w";selected=-1;legal=[];history=[];logs=[];over=false;busy=false;render();};
-document.getElementById("undo").onclick=()=>{if(!history.length||busy)return;let h=history.pop();board=h.board;turn=h.turn;logs=h.logs;over=h.over;if(mode==="bot"&&turn==="b"&&history.length){h=history.pop();board=h.board;turn=h.turn;logs=h.logs;over=h.over;}selected=-1;legal=[];render();};
+function moves(b,from,s){
+ const p=b[from],k=p.toUpperCase(),[r,c]=rc(from),out=[];
+ const add=(y,x)=>{if(!inside(y,x))return;const t=idx(y,x);if(side(b[t])!==s)out.push(t);};
+ function ray(ds){for(const [dr,dc] of ds){let y=r+dr,x=c+dc;while(inside(y,x)){const t=idx(y,x);if(side(b[t])===s)break;out.push(t);if(b[t]!==".")break;y+=dr;x+=dc;}}}
+ if(k==="P"){const d=s==="w"?-1:1,y=r+d;if(inside(y,c)&&b[idx(y,c)]===".")out.push(idx(y,c));for(const dc of [-1,1]){const yy=r+d,xx=c+dc;if(inside(yy,xx)&&side(b[idx(yy,xx)])===(s==="w"?"b":"w") )out.push(idx(yy,xx));}}
+ if(k==="K"){for(const [dr,dc] of qdirs)add(r+dr,c+dc);}
+ if(k==="A")ray(qdirs);
+ if(k==="N")ray(rdirs);
+ if(k==="Q"){ray(qdirs);for(const [dr,dc] of jumps)add(r+dr,c+dc);}
+ return [...new Set(out)];
+}
+function allMoves(b,s){const a=[];for(let i=0;i<60;i++)if(side(b[i])===s)for(const t of moves(b,i,s))a.push([i,t]);return a;}
+function snapshot(){history.push({board:board.slice(),turn,logs:logs.slice(),records:records.slice(),over});}
+function applyTo(b,f,t,s,promo){const nb=b.slice(),piece=nb[f],capt=nb[t];nb[f]=".";nb[t]=promo?(s==="w"?promo.toUpperCase():promo.toLowerCase()):piece;return {board:nb,captured:capt,piece};}
+function finishCheck(){if(!board.includes("K")||!board.includes("k"))over=true;const nonKings=board.filter(x=>x!=="."&&x.toUpperCase()!=="K");if(nonKings.length===0){over=true;logs.push("Hasil: seri — hanya dua Raja tersisa.");}}
+function notation(piece,captured,to){return (piece.toUpperCase()==="P"?"":piece.toUpperCase())+(captured!=="."?"x":"")+coord(to)+(captured.toUpperCase()==="K"?"#":"");}
+function doMove(from,to,promo=null){
+ const p=board[from],capt=board[to],s=turn;const result=applyTo(board,from,to,s,promo);board=result.board;
+ const [r]=rc(to);
+ if(p.toUpperCase()==="P"&&((s==="w"&&r===0)||(s==="b"&&r===9))&&!promo)board[to]=s==="w"?"N":"n";
+ const san=notation(p,capt,to);logs.push((Math.floor(records.length/2)+1)+(s==="w"?". ":"... ")+san);
+ records.push({side:s,from,to,piece:p,captured:capt,notation:san,before:history[history.length-1]?.board||null,after:board.slice()});
+ turn=s==="w"?"b":"w";selected=-1;legal=[];finishCheck();render();
+}
+function render(){
+ const el=document.getElementById("board");el.innerHTML="";
+ const glyph=glyphs[document.getElementById("pieceStyle").value];
+ for(let i=0;i<60;i++){const [r,c]=rc(i),x=document.createElement("button");x.className="square "+((r+c)%2?"dark":"light");if(i===selected)x.classList.add("selected");if(legal.includes(i))x.classList.add(board[i]==="."?"target":"capture");x.setAttribute("aria-label",coord(i)+" "+(board[i]==="."?"kosong":board[i]));if(board[i]!=="."){const span=document.createElement("span");span.className=side(board[i])==="w"?"white":"black";span.textContent=glyph[board[i]];x.append(span);}x.onclick=()=>tap(i);el.append(x);}
+ document.getElementById("status").textContent=over?"Permainan selesai":busy?"Bot sedang berpikir…":`Giliran ${turn==="w"?"Putih":"Hitam"}`;
+ document.getElementById("hint").textContent=over?"Tekan Mulai ulang untuk bermain lagi.":busy?"Bot sedang memilih langkah.":`Pilih bidak ${turn==="w"?"Putih":"Hitam"}, lalu kotak tujuan.`;
+ document.getElementById("log").textContent=logs.join("\n")||"Belum ada langkah.";document.getElementById("undo").disabled=!history.length||busy;
+}
+function tap(i){
+ if(over||busy||(mode==="bot"&&turn==="b"))return;
+ if(selected>=0&&legal.includes(i)){
+  const p=board[selected],r=rc(i)[0];
+  if(p.toUpperCase()==="P"&&((turn==="w"&&r===0)||(turn==="b"&&r===9))){
+   const choice=prompt("Promosi Prajurit: ketik N untuk Knight atau A untuk Archer","N");
+   if(!choice)return;const promo=choice.trim().toUpperCase();if(!["N","A"].includes(promo)){alert("Pilih N atau A.");return;}
+   snapshot();doMove(selected,i,promo);if(!over&&mode==="bot")setTimeout(botMove,180);return;
+  }
+  snapshot();doMove(selected,i);if(!over&&mode==="bot")setTimeout(botMove,180);return;
+ }
+ if(side(board[i])===turn){selected=i;legal=moves(board,i,turn);}else{selected=-1;legal=[];}render();
+}
+function evaluate(b){let score=0;for(const p of b)if(p!==".")score+=(side(p)==="b"?1:-1)*(value[p.toUpperCase()]||0);return score;}
+function search(b,s,depth,alpha,beta){
+ const ms=allMoves(b,s);if(!b.includes("K"))return 99999;if(!b.includes("k"))return -99999;if(depth===0||!ms.length)return evaluate(b);
+ const max=s==="b";let best=max?-Infinity:Infinity;
+ for(const [f,t] of ms){const {board:nb,captured}=applyTo(b,f,t,s);const [r]=rc(t);if(nb[t].toUpperCase()==="P"&&((s==="w"&&r===0)||(s==="b"&&r===9)))nb[t]=s==="w"?"N":"n";
+  let score=captured.toUpperCase()==="K"?(max?99999:-99999):search(nb,s==="b"?"w":"b",depth-1,alpha,beta);
+  if(max){best=Math.max(best,score);alpha=Math.max(alpha,best);}else{best=Math.min(best,score);beta=Math.min(beta,best);}if(beta<=alpha)break;
+ }return best;
+}
+function botMove(){
+ if(over||mode!=="bot")return;busy=true;render();
+ setTimeout(()=>{const level=+document.getElementById("level").value,ms=allMoves(board,"b");if(!ms.length){busy=false;over=true;render();return;}
+ const depth=[0,1,1,2,2,3][level],ranked=[];
+ for(const [f,t] of ms){const {board:nb,captured}=applyTo(board,f,t,"b");const [r]=rc(t);if(nb[t].toUpperCase()==="P"&&r===9)nb[t]="n";const score=captured.toUpperCase()==="K"?99999:search(nb,"w",depth,-Infinity,Infinity);ranked.push({f,t,score});}
+ ranked.sort((a,b)=>b.score-a.score);let pool=level===1?ranked.slice(0,Math.min(8,ranked.length)):level===2?ranked.slice(0,Math.min(4,ranked.length)):ranked.slice(0,Math.min(level===3?3:1,ranked.length));
+ const chosen=pool[Math.floor(Math.random()*pool.length)];busy=false;snapshot();doMove(chosen.f,chosen.t);},160);
+}
+function rateMove(rec){
+ const gain=(value[rec.captured.toUpperCase()]||0),pval=value[rec.piece.toUpperCase()]||100;
+ const before=rec.before||[],after=rec.after;
+ const ownSide=rec.side, enemy=ownSide==="w"?"b":"w";
+ const enemyKing=after.indexOf(enemy==="w"?"K":"k");
+ let rating="Good",why="Langkah legal dan mempertahankan permainan.";
+ if(rec.captured.toUpperCase()==="K")return ["Brilliant","Menang dengan menangkap Raja lawan."];
+ if(gain>=650){rating="Brilliant";why="Kamu mendapatkan bidak bernilai tinggi.";}
+ else if(gain>=450){rating="Best";why="Kamu memenangkan bidak penting.";}
+ else if(gain>=100){rating="Excellent";why="Pertukaran ini memberi keuntungan materi.";}
+ else {
+  const attacked=allMoves(after,enemy).some(([f,t])=>t===rec.to);
+  if(attacked&&pval>=500){rating="Mistake";why="Bidak bernilai tinggi yang baru dipindahkan dapat dimakan lawan.";}
+  else if(attacked&&pval>=100){rating="Inaccuracy";why="Bidak yang baru dipindahkan berada dalam jangkauan lawan.";}
+  else if(rec.captured!=="."){rating="Good";why="Pertukaran dilakukan tanpa kehilangan Raja.";}
+ }
+ // A simple tactical look-ahead: whether the move leaves an immediate king capture available.
+ if(enemyKing>=0&&allMoves(after,ownSide).some(([f,t])=>t===enemyKing)){rating="Brilliant";why="Langkah ini membuka kesempatan menangkap Raja lawan pada giliran berikutnya.";}
+ return [rating,why];
+}
+function analyze(){
+ const box=document.getElementById("coach");if(!records.length){box.textContent="Belum ada langkah untuk dianalisis. Mainkan beberapa langkah terlebih dahulu.";return;}
+ let html=`<b>Ringkasan Coach</b><p>${records.length} langkah dianalisis. Penilaian memakai heuristik materi dan ancaman langsung sesuai aturan Chess6x10.</p>`;
+ records.forEach((rec,i)=>{const [rating,why]=rateMove(rec);html+=`<div class="coach-result"><span class="pill">${rating}</span><b>${i+1}. ${rec.side==="w"?"Putih":"Hitam"}: ${rec.notation}</b><div class="small muted">${why}</div></div>`;});
+ const best=allMoves(board,turn).map(([f,t])=>{const {board:nb,captured}=applyTo(board,f,t,turn);const [r]=rc(t);if(nb[t].toUpperCase()==="P"&&((turn==="w"&&r===0)||(turn==="b"&&r===9)))nb[t]=turn==="w"?"N":"n";return {f,t,score:capt.toUpperCase()===(turn==="w"?"k":"K")?99999:evaluate(nb)*(turn==="b"?1:-1)};}).sort((a,b)=>b.score-a.score)[0];
+ if(best)html+=`<div class="coach-result"><b>💡 Kandidat langkah berikutnya:</b><br>${coord(best.f)} → ${coord(best.t)}<div class="small muted">Saran sederhana berdasarkan nilai materi; bukan jaminan langkah terbaik secara strategis.</div></div>`;
+ box.innerHTML=html;
+}
+document.getElementById("analyze").onclick=analyze;
+document.getElementById("pieceStyle").onchange=render;
+document.getElementById("reset").onclick=()=>{board=initial.slice();turn="w";selected=-1;legal=[];history=[];logs=[];records=[];over=false;busy=false;document.getElementById("coach").textContent="Selesaikan beberapa langkah, lalu tekan Analisis untuk mendapat evaluasi.";render();};
+document.getElementById("undo").onclick=()=>{if(!history.length||busy)return;const h=history.pop();board=h.board;turn=h.turn;logs=h.logs;records=h.records;over=h.over;selected=-1;legal=[];if(mode==="bot"&&turn==="b"&&history.length){const h2=history.pop();board=h2.board;turn=h2.turn;logs=h2.logs;records=h2.records;over=h2.over;}render();};
 document.querySelectorAll(".tab").forEach(b=>b.onclick=()=>{mode=b.dataset.mode;document.querySelectorAll(".tab").forEach(x=>x.classList.toggle("active",x===b));document.getElementById("levelBox").classList.toggle("hidden",mode!=="bot");document.getElementById("reset").click();});
 render();
-</script>
-
-<style>
-.update23 {
-  margin: 25px auto;
-  padding: 22px;
-  max-width: 650px;
-  border: 2px solid #8b5cf6;
-  border-radius: 18px;
-  background: linear-gradient(135deg, #171329, #242044);
-  color: white;
-  font-family: Arial, sans-serif;
-  box-shadow: 0 0 18px #8b5cf655;
-}
-
-.update23 h2 {
-  color: #c4b5fd;
-  margin-top: 0;
-}
-
-.update23 .version {
-  color: #a78bfa;
-  font-weight: bold;
-  letter-spacing: 2px;
-}
-
-.update23 .coming {
-  display: inline-block;
-  padding: 6px 12px;
-  background: #7c3aed;
-  border-radius: 20px;
-  font-size: 12px;
-  font-weight: bold;
-}
-
-.update23 details {
-  margin-top: 18px;
-}
-
-.update23 summary {
-  cursor: pointer;
-  padding: 12px;
-  background: #37305b;
-  border-radius: 10px;
-  font-weight: bold;
-}
-
-.update23 .features {
-  padding: 12px;
-  line-height: 1.8;
-}
-
-.update23 .feature {
-  padding: 12px;
-  margin: 10px 0;
-  background: #ffffff10;
-  border-radius: 10px;
-}
-
-.update23 .footer {
-  margin-top: 20px;
-  color: #c4b5fd;
-  text-align: center;
-  font-size: 13px;
-}
-</style>
-
-<div class="update23">
-  <div class="version">CHESS6x10 • DEVELOPMENT</div>
-  <h2>🚀 UPDATE v2.3</h2>
-  <span class="coming">COMING SOON</span>
-
-  <p>The next evolution of Chess6x10 is coming!</p>
-
-  <details>
-    <summary>🔒 Buka Spoiler Update v2.3</summary>
-
-    <div class="features">
-      <div class="feature">
-        🧠 <b>CHESS COACH</b>
-        <ul>
-          <li>Analisis pertandingan otomatis</li>
-          <li>Brilliant, Best, Excellent, Good</li>
-          <li>Inaccuracy, Mistake, Blunder</li>
-          <li>Rekomendasi langkah terbaik</li>
-          <li>Deteksi ancaman Raja</li>
-        </ul>
-      </div>
-
-      <div class="feature">
-        🎨 <b>CUSTOM PIECES</b>
-        <ul>
-          <li>Membuat bidak sendiri</li>
-          <li>Desain bidak khusus</li>
-          <li>Variasi bidak Chess6x10</li>
-        </ul>
-      </div>
-
-      <div class="feature">
-        🤖 <b>VS BOT</b>
-        <ul>
-          <li>Easy</li>
-          <li>Medium</li>
-          <li>Hard</li>
-          <li>Extreme</li>
-          <li>Impossible</li>
-        </ul>
-      </div>
-    </div>
-  </details>
-
-  <div class="footer">
-    ♟️ CHESS6x10 v2.3<br>
-    Created by Mugni
-  </div>
-</div>
-</body></html>
+</script></body></html>
