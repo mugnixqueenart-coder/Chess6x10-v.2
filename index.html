@@ -150,4 +150,129 @@ document.getElementById("reset").onclick=()=>{board=initial.slice();turn="w";sel
 document.getElementById("undo").onclick=()=>{if(!history.length||busy)return;const h=history.pop();board=h.board;turn=h.turn;logs=h.logs;records=h.records;over=h.over;selected=-1;legal=[];if(mode==="bot"&&turn==="b"&&history.length){const h2=history.pop();board=h2.board;turn=h2.turn;logs=h2.logs;records=h2.records;over=h2.over;}render();};
 document.querySelectorAll(".tab").forEach(b=>b.onclick=()=>{mode=b.dataset.mode;document.querySelectorAll(".tab").forEach(x=>x.classList.toggle("active",x===b));document.getElementById("levelBox").classList.toggle("hidden",mode!=="bot");document.getElementById("reset").click();});
 render();
-</script></body></html>
+</script>
+ 
+<!-- CHESS6x10 V2.4 TEASER -->
+<style>
+#v24-teaser {
+  margin: 24px auto;
+  padding: 24px 16px;
+  max-width: 850px;
+  text-align: center;
+  color: white;
+  background: linear-gradient(135deg, #101827, #192d50, #101827);
+  border: 1px solid #d6ad55;
+  border-radius: 18px;
+  font-family: Arial, sans-serif;
+  box-shadow: 0 0 25px #d6ad5525;
+}
+#v24-teaser .coming {
+  color: #f2c96d;
+  letter-spacing: 5px;
+  font-size: 12px;
+  font-weight: bold;
+}
+#v24-teaser h1 {
+  font-size: clamp(30px, 7vw, 48px);
+  margin: 12px 0 0;
+}
+#v24-teaser .version {
+  color: #f2c96d;
+  font-size: 25px;
+  font-weight: bold;
+}
+#v24-teaser .tagline {
+  color: #cbd5e1;
+  margin: 16px 0;
+}
+#v24-teaser .date {
+  color: #f2c96d;
+  font-size: 28px;
+  font-weight: bold;
+  margin: 20px 0 8px;
+}
+#v24-teaser .spoilers {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(130px, 1fr));
+  gap: 10px;
+  margin: 22px 0;
+}
+#v24-teaser .spoiler {
+  padding: 14px 8px;
+  border: 1px solid #53647e;
+  border-radius: 12px;
+  background: #ffffff0b;
+  font-size: 14px;
+}
+#v24-teaser .countdown {
+  font-size: 20px;
+  font-weight: bold;
+  color: #ffffff;
+  margin: 15px 0;
+}
+#v24-teaser .creator {
+  color: #9eabc0;
+  font-size: 11px;
+  letter-spacing: 3px;
+  margin-top: 22px;
+}
+</style>
+
+<section id="v24-teaser">
+  <div class="coming">COMING SOON</div>
+  <h1>CHESS6x10</h1>
+  <div class="version">VERSION 2.4</div>
+
+  <p class="tagline">
+    THE NEXT EVOLUTION.
+    <br>
+    Sesuatu yang baru sedang dipersiapkan...
+  </p>
+
+  <div class="spoilers">
+    <div class="spoiler">🎨<br>New Board Style</div>
+    <div class="spoiler">🧠<br>Coach Upgrade</div>
+    <div class="spoiler">🤖<br>New Bot Challenge</div>
+    <div class="spoiler">⏳<br>Time Feature</div>
+    <div class="spoiler">🎓<br>Coach Mugni Lessons</div>
+  </div>
+
+  <div class="date">30 DECEMBER 2026</div>
+  <div id="v24-countdown" class="countdown">
+    Menghitung waktu...
+  </div>
+
+  <div class="creator">CREATED BY MUGNI</div>
+</section>
+
+<script>
+(function () {
+  const target = new Date("2026-12-30T00:00:00+08:00").getTime();
+  const display = document.getElementById("v24-countdown");
+
+  function updateCountdown() {
+    const distance = target - Date.now();
+
+    if (distance <= 0) {
+      display.textContent = "V2.4 RELEASE DAY!";
+      return;
+    }
+
+    const days = Math.floor(distance / 86400000);
+    const hours = Math.floor((distance % 86400000) / 3600000);
+    const minutes = Math.floor((distance % 3600000) / 60000);
+    const seconds = Math.floor((distance % 60000) / 1000);
+
+    display.textContent =
+      days + " Hari " +
+      hours + " Jam " +
+      minutes + " Menit " +
+      seconds + " Detik";
+  }
+
+  updateCountdown();
+  setInterval(updateCountdown, 1000);
+})();
+</script>
+<!-- END CHESS6x10 V2.4 TEASER -->
+</body></html>
