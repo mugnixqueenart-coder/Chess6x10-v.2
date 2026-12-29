@@ -3,7 +3,7 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1">
-<title>Chess6x10 v2.3 — Mugni</title>
+<title>Chess6x10 v2.4 — Mugni</title>
 <style>
 :root{--bg:#101326;--panel:#202642;--line:#46527c;--accent:#a894ff;--text:#f4f2ff;--muted:#b9bfd8}
 *{box-sizing:border-box}body{margin:0;background:radial-gradient(ellipse at top,#34345d,#101326 58%);color:var(--text);font:15px/1.5 system-ui,sans-serif}
@@ -21,21 +21,34 @@ button,select{font:inherit}.tab,.action,select{border:1px solid var(--line);bord
 .light{background:#eee5d5}.dark{background:#6e7896}.selected{box-shadow:inset 0 0 0 4px #f2cb68}.target:after{content:"";width:22%;height:22%;border-radius:50%;background:#173d2b99;position:absolute}.capture:after{content:"";position:absolute;inset:3px;border:4px solid #d95d73;border-radius:50%}
 .white{color:white;text-shadow:1px 1px 2px #171727}.black{color:#171727;text-shadow:0 1px 1px #fff8}
 .status{font-weight:800;color:#f0c978;margin:12px 0}.log{max-height:230px;overflow:auto;background:#14192c;border-radius:10px;padding:10px;white-space:pre-wrap;font-family:monospace}
-.hidden{display:none}.level{display:flex;gap:8px;align-items:center;flex-wrap:wrap;margin:10px 0}.small{font-size:13px}.coach-result{padding:10px;border-radius:10px;background:#14192c;margin:8px 0}.pill{display:inline-block;padding:3px 9px;border-radius:20px;background:#55458e;margin-right:6px;font-weight:700}
+.hidden{display:none}.clock{font-size:20px;font-weight:900;padding:6px 12px;border-radius:9px;background:#101629;border:1px solid var(--line);font-variant-numeric:tabular-nums}.clock.active{border-color:#f0c978;color:#f0c978}.square.light{background:var(--sq-light,#eee5d5)}.square.dark{background:var(--sq-dark,#6e7896)}.level{display:flex;gap:8px;align-items:center;flex-wrap:wrap;margin:10px 0}.small{font-size:13px}.coach-result{padding:10px;border-radius:10px;background:#14192c;margin:8px 0}.coach-profile{display:grid;grid-template-columns:64px 1fr;gap:12px;align-items:center;background:#14192c;border:1px solid #514779;border-radius:13px;padding:12px;margin:8px 0}.coach-avatar{width:64px;height:64px;border-radius:12px;display:grid;place-items:center;font-size:34px;background:linear-gradient(145deg,#463b75,#211d3c);border:1px solid #8876d6}.coach-elo{font-size:24px;font-weight:900;color:#c4b5fd}.coach-select{width:100%;margin:6px 0 10px}.pill{display:inline-block;padding:3px 9px;border-radius:20px;background:#55458e;margin-right:6px;font-weight:700}
 @media(max-width:800px){.layout{grid-template-columns:1fr}.square{font-size:clamp(20px,7vw,40px)}}
 </style>
 </head>
 <body><main>
-<header><div class="muted">VARIAN CATUR ORISINAL · VERSION 2.3</div><h1>CHESS<span>6×10</span></h1><div class="muted">by Mugni · 6 kolom × 10 baris · 12 bidak per pemain</div></header>
+<header><div class="muted">VARIAN CATUR ORISINAL · VERSION 2.4</div><h1>CHESS<span>6×10</span></h1><div class="muted">by Mugni · 6 kolom × 10 baris · 12 bidak per pemain · v2.4.5</div></header>
 <nav><button class="tab active" data-mode="bot">VS Bot</button><button class="tab" data-mode="pvp">Dua Pemain</button></nav>
 <section class="panel">
-<div class="level" id="levelBox"><b>Level Bot:</b><select id="level"><option value="1">Easy</option><option value="2">Medium</option><option value="3">Hard</option><option value="4">Extreme</option><option value="5">Impossible</option></select><span class="muted">Putih = Kamu · Hitam = Bot</span></div>
+<div class="level" id="levelBox"><b>Level Bot:</b><select id="level"><option value="1">Easy</option><option value="2">Medium</option><option value="3">Hard</option><option value="4">Extreme</option><option value="5">Impossible</option><option value="6">INSANE</option></select><span class="muted">Putih = Kamu · Hitam = Bot</span></div>
+<div class="level"><b>Waktu:</b><select id="timeControl"><option value="600">10 menit</option><option value="300">5 menit</option><option value="180">3 menit</option><option value="60">1 menit</option></select><span id="whiteClock" class="clock">10:00</span><span id="blackClock" class="clock">10:00</span></div>
+<div class="level"><b>Warna papan:</b><select id="boardTheme"><option value="classic">Klasik</option><option value="forest">Hutan</option><option value="ocean">Laut</option><option value="rose">Rose</option><option value="mono">Monokrom</option></select></div>
 <div class="layout"><div>
 <div class="files"><span>A</span><span>B</span><span>C</span><span>D</span><span>E</span><span>F</span></div>
 <div class="boardrow"><div class="ranks"><span>10</span><span>9</span><span>8</span><span>7</span><span>6</span><span>5</span><span>4</span><span>3</span><span>2</span><span>1</span></div><div id="board" class="board"></div></div>
 <div id="status" class="status">Giliran Putih</div><div id="hint" class="muted">Pilih bidak putih, lalu kotak tujuan.</div>
-<div class="controls"><button class="action secondary" id="undo">↶ Urungkan</button><button class="action secondary" id="reset">Mulai ulang</button><button class="action" id="analyze">🧠 Coach: Analisis</button></div>
-</div><aside><h3>Riwayat Langkah</h3><div id="log" class="log">Belum ada langkah.</div><h3>Chess Coach</h3><div id="coach" class="coach-result">Selesaikan beberapa langkah, lalu tekan Analisis untuk mendapat evaluasi.</div>
+<div class="controls"><button class="action secondary" id="undo">↶ Urungkan</button><button class="action secondary" id="reset">Mulai ulang</button><button class="action secondary" id="resign">🏳️ Nyerah</button><button class="action" id="analyze">🧠 Coach: Analisis</button></div>
+</div><aside><h3>Riwayat Langkah</h3><div id="log" class="log">Belum ada langkah.</div><h3>♟️ Chess Coach</h3>
+<label for="coachSelect"><b>Pilih Coach:</b></label>
+<select id="coachSelect" class="coach-select">
+<option value="mugni">Coach Mugni — 2005 Elo</option>
+<option value="queen">Coach Queen — 2378 Elo</option>
+</select>
+<div id="coachProfile" class="coach-profile">
+ <div class="coach-avatar" id="coachAvatar">♟️</div>
+ <div><b id="coachName">COACH MUGNI</b><div class="pill" id="coachTitle">FIRST CHAMPION</div><div class="coach-elo"><span id="coachElo">2005</span> <span class="small">ELO</span></div><div class="small muted" id="coachDescription">Spesialis strategi, pengembangan posisi, dan perencanaan permainan.</div></div>
+</div>
+<div id="coach" class="coach-result">Pilih coach, selesaikan beberapa langkah, lalu tekan Analisis untuk mendapat evaluasi.</div>
+<h3>🎓 Pelajaran Coach Mugni</h3><div id="lesson" class="coach-result"><b>Pelajaran 1 — Amankan Raja</b><p class="small muted">Di Chess6x10, Raja bisa ditangkap langsung. Sebelum memindahkan bidak, periksa apakah Raja sendiri berada dalam jangkauan lawan.</p><button class="action secondary" id="nextLesson">Pelajaran berikutnya →</button></div>
 <div class="level"><label for="pieceStyle">Gaya bidak:</label><select id="pieceStyle"><option value="classic">Klasik</option><option value="symbols">Simbol alternatif</option><option value="letters">Huruf</option></select></div>
 <p class="muted small">Raja harus dimakan untuk menang. Tidak ada skak atau skakmat. Prajurit promosi menjadi Knight atau Archer.</p></aside></div>
 </section>
@@ -44,6 +57,78 @@ button,select{font:inherit}.tab,.action,select{border:1px solid var(--line);bord
 <script>
 "use strict";
 const files="ABCDEF";
+const themes={classic:["#eee5d5","#6e7896"],forest:["#e8efd9","#547b59"],ocean:["#dcecf2","#477d9b"],rose:["#f7e0e8","#a85f7c"],mono:["#eeeeee","#666666"]};
+let clockStart=600, clocks={w:600,b:600}, clockTimer=null, clockStarted=false, clockSide="w", lessonIndex=0;
+
+const coachProfiles={
+ mugni:{
+  name:"COACH MUGNI",title:"FIRST CHAMPION",elo:"2005",avatar:"♟️",
+  description:"Spesialis strategi, pengembangan posisi, dan perencanaan permainan.",
+  opening:"Saya Coach Mugni. Mari kita bedah strategi dan rencana posisimu.",
+  focus:"strategi dan pengembangan posisi"
+ },
+ queen:{
+  name:"COACH QUEEN",title:"QUEEN OF CHESS",elo:"2378",avatar:"👑",
+  description:"Spesialis taktik, kombinasi serangan, dan membaca peluang.",
+  opening:"Saya Coach Queen. Mari kita cari peluang taktis dan kombinasi terbaik.",
+  focus:"taktik dan kombinasi serangan"
+ }
+};
+function selectedCoach(){
+ const id=document.getElementById("coachSelect")?.value||"mugni";
+ return coachProfiles[id]||coachProfiles.mugni;
+}
+function renderCoachProfile(){
+ const c=selectedCoach();
+ document.getElementById("coachName").textContent=c.name;
+ document.getElementById("coachTitle").textContent=c.title;
+ document.getElementById("coachElo").textContent=c.elo;
+ document.getElementById("coachAvatar").textContent=c.avatar;
+ document.getElementById("coachDescription").textContent=c.description;
+ document.getElementById("coach").textContent=c.opening;
+}
+
+const lessons=[
+["Amankan Raja","Di Chess6x10, Raja bisa ditangkap langsung. Sebelum melangkah, periksa apakah Raja sendiri berada dalam jangkauan lawan."],
+["Kenali nilai bidak","Ratu bernilai tinggi karena gabungan gerak Ratu dan Knight. Archer bergerak seperti Ratu standar, sedangkan Knight bergerak lurus seperti Rook."],
+["Jangan tinggalkan bidak","Sebelum memindahkan bidak, cek apakah petak tujuan dapat diserang lawan pada giliran berikutnya."],
+["Cari ancaman Raja","Cari jalur yang memungkinkan kamu menangkap Raja lawan. Ingat: Chess6x10 tidak memakai skak atau skakmat."],
+["Promosi Prajurit","Prajurit yang mencapai baris terakhir bisa dipromosikan menjadi Knight atau Archer. Pilih sesuai kebutuhan posisi."]
+];
+function updateClocks(){
+ const w=document.getElementById("whiteClock"),b=document.getElementById("blackClock");
+ if(!w||!b)return;
+ const fmt=n=>String(Math.floor(n/60)).padStart(2,"0")+":"+String(n%60).padStart(2,"0");
+ w.textContent=fmt(clocks.w);b.textContent=fmt(clocks.b);
+ w.classList.toggle("active",clockStarted&&clockSide==="w"&&!over);
+ b.classList.toggle("active",clockStarted&&clockSide==="b"&&!over);
+}
+function stopClock(){
+ if(clockTimer!==null){clearInterval(clockTimer);clockTimer=null;}
+}
+function startClock(){
+ if(clockTimer!==null||over)return;
+ clockTimer=setInterval(()=>{
+  if(over){stopClock();return;}
+  clocks[clockSide]=Math.max(0,clocks[clockSide]-1);
+  updateClocks();
+  if(clocks[clockSide]===0){
+   over=true;stopClock();
+   logs.push("Waktu habis — "+(clockSide==="w"?"Hitam":"Putih")+" menang.");
+   render();
+  }
+ },1000);
+}
+function renderLesson(){
+ const box=document.getElementById("lesson");
+ if(!box)return;
+ const item=lessons[lessonIndex];
+ box.innerHTML="<b>Pelajaran "+(lessonIndex+1)+" — "+item[0]+"</b><p class='small muted'>"+item[1]+"</p><button class='action secondary' id='nextLesson' "+(lessonIndex===lessons.length-1?"disabled":"")+">Pelajaran berikutnya →</button>";
+ const next=document.getElementById("nextLesson");
+ if(next)next.addEventListener("click",()=>{
+  if(lessonIndex<lessons.length-1){lessonIndex++;renderLesson();}
+ });
+}
 const glyphs={
  classic:{K:"♔",Q:"♕",A:"♗",N:"♜",P:"♟",k:"♚",q:"♛",a:"♝",n:"♜",p:"♟"},
  symbols:{K:"♔",Q:"✦",A:"◆",N:"▤",P:"●",k:"♚",q:"✧",a:"◇",n:"▥",p:"○"},
@@ -76,7 +161,7 @@ function doMove(from,to,promo=null){
  if(p.toUpperCase()==="P"&&((s==="w"&&r===0)||(s==="b"&&r===9))&&!promo)board[to]=s==="w"?"N":"n";
  const san=notation(p,capt,to);logs.push((Math.floor(records.length/2)+1)+(s==="w"?". ":"... ")+san);
  records.push({side:s,from,to,piece:p,captured:capt,notation:san,before:history[history.length-1]?.board||null,after:board.slice()});
- turn=s==="w"?"b":"w";selected=-1;legal=[];finishCheck();render();
+ turn=s==="w"?"b":"w";clockSide=turn;selected=-1;legal=[];finishCheck();if(over)stopClock();updateClocks();render();
 }
 function render(){
  const el=document.getElementById("board");el.innerHTML="";
@@ -97,7 +182,7 @@ function tap(i){
   }
   snapshot();doMove(selected,i);if(!over&&mode==="bot")setTimeout(botMove,180);return;
  }
- if(side(board[i])===turn){selected=i;legal=moves(board,i,turn);}else{selected=-1;legal=[];}render();
+ if(side(board[i])===turn){if(!clockStarted){clockStarted=true;clockSide=turn;startClock();}selected=i;legal=moves(board,i,turn);}else{selected=-1;legal=[];}render();
 }
 function evaluate(b){let score=0;for(const p of b)if(p!==".")score+=(side(p)==="b"?1:-1)*(value[p.toUpperCase()]||0);return score;}
 function search(b,s,depth,alpha,beta){
@@ -111,9 +196,9 @@ function search(b,s,depth,alpha,beta){
 function botMove(){
  if(over||mode!=="bot")return;busy=true;render();
  setTimeout(()=>{const level=+document.getElementById("level").value,ms=allMoves(board,"b");if(!ms.length){busy=false;over=true;render();return;}
- const depth=[0,1,1,2,2,3][level],ranked=[];
+ const depth=[0,1,1,2,2,3,3][level],ranked=[];
  for(const [f,t] of ms){const {board:nb,captured}=applyTo(board,f,t,"b");const [r]=rc(t);if(nb[t].toUpperCase()==="P"&&r===9)nb[t]="n";const score=captured.toUpperCase()==="K"?99999:search(nb,"w",depth,-Infinity,Infinity);ranked.push({f,t,score});}
- ranked.sort((a,b)=>b.score-a.score);let pool=level===1?ranked.slice(0,Math.min(8,ranked.length)):level===2?ranked.slice(0,Math.min(4,ranked.length)):ranked.slice(0,Math.min(level===3?3:1,ranked.length));
+ ranked.sort((a,b)=>b.score-a.score);let pool=level===1?ranked.slice(0,Math.min(8,ranked.length)):level===2?ranked.slice(0,Math.min(4,ranked.length)):level===3?ranked.slice(0,3):level===6?ranked.slice(0,1):ranked.slice(0,1);
  const chosen=pool[Math.floor(Math.random()*pool.length)];busy=false;snapshot();doMove(chosen.f,chosen.t);},160);
 }
 function rateMove(rec){
@@ -137,245 +222,35 @@ function rateMove(rec){
  return [rating,why];
 }
 function analyze(){
+ const coach=selectedCoach();
  const box=document.getElementById("coach");if(!records.length){box.textContent="Belum ada langkah untuk dianalisis. Mainkan beberapa langkah terlebih dahulu.";return;}
- let html=`<b>Ringkasan Coach</b><p>${records.length} langkah dianalisis. Penilaian memakai heuristik materi dan ancaman langsung sesuai aturan Chess6x10.</p>`;
+ let html=`<b>${coach.name} · ${coach.title}</b><div class="small muted">${coach.elo} Elo · Fokus: ${coach.focus}</div><p>${records.length} langkah dianalisis. ${coach.opening} Penilaian memakai heuristik materi dan ancaman langsung sesuai aturan Chess6x10.</p>`;
  records.forEach((rec,i)=>{const [rating,why]=rateMove(rec);html+=`<div class="coach-result"><span class="pill">${rating}</span><b>${i+1}. ${rec.side==="w"?"Putih":"Hitam"}: ${rec.notation}</b><div class="small muted">${why}</div></div>`;});
- const best=allMoves(board,turn).map(([f,t])=>{const {board:nb,captured}=applyTo(board,f,t,turn);const [r]=rc(t);if(nb[t].toUpperCase()==="P"&&((turn==="w"&&r===0)||(turn==="b"&&r===9)))nb[t]=turn==="w"?"N":"n";return {f,t,score:capt.toUpperCase()===(turn==="w"?"k":"K")?99999:evaluate(nb)*(turn==="b"?1:-1)};}).sort((a,b)=>b.score-a.score)[0];
- if(best)html+=`<div class="coach-result"><b>💡 Kandidat langkah berikutnya:</b><br>${coord(best.f)} → ${coord(best.t)}<div class="small muted">Saran sederhana berdasarkan nilai materi; bukan jaminan langkah terbaik secara strategis.</div></div>`;
+ const best=allMoves(board,turn).map(([f,t])=>{const {board:nb,captured}=applyTo(board,f,t,turn);const [r]=rc(t);if(nb[t].toUpperCase()==="P"&&((turn==="w"&&r===0)||(turn==="b"&&r===9)))nb[t]=turn==="w"?"N":"n";return {f,t,score:captured.toUpperCase()===(turn==="w"?"k":"K")?99999:evaluate(nb)*(turn==="b"?1:-1)};}).sort((a,b)=>b.score-a.score)[0];
+ if(best)html+=`<div class="coach-result"><b>💡 Saran dari ${coach.name}:</b><br>${coord(best.f)} → ${coord(best.t)}<div class="small muted">Saran sederhana berdasarkan nilai materi; bukan jaminan langkah terbaik secara strategis.</div></div>`;
  box.innerHTML=html;
 }
 document.getElementById("analyze").onclick=analyze;
+document.getElementById("coachSelect").addEventListener("change",renderCoachProfile);
+document.getElementById("boardTheme").addEventListener("change",e=>{
+ const pair=themes[e.target.value]||themes.classic;
+ document.documentElement.style.setProperty("--sq-light",pair[0]);
+ document.documentElement.style.setProperty("--sq-dark",pair[1]);
+});
+document.getElementById("timeControl").addEventListener("change",e=>{
+ clockStart=Number(e.target.value)||600;
+ stopClock();clocks={w:clockStart,b:clockStart};clockStarted=false;clockSide=turn;
+ updateClocks();
+});
+document.getElementById("resign").addEventListener("click",()=>{
+ if(over)return;
+ over=true;stopClock();
+ logs.push((turn==="w"?"Putih":"Hitam")+" menyerah — "+(turn==="w"?"Hitam":"Putih")+" menang.");
+ selected=-1;legal=[];render();
+});
 document.getElementById("pieceStyle").onchange=render;
-document.getElementById("reset").onclick=()=>{board=initial.slice();turn="w";selected=-1;legal=[];history=[];logs=[];records=[];over=false;busy=false;document.getElementById("coach").textContent="Selesaikan beberapa langkah, lalu tekan Analisis untuk mendapat evaluasi.";render();};
+document.getElementById("reset").onclick=()=>{stopClock();board=initial.slice();turn="w";selected=-1;legal=[];history=[];logs=[];records=[];over=false;busy=false;clocks={w:clockStart,b:clockStart};clockStarted=false;clockSide="w";renderCoachProfile();updateClocks();render();};
 document.getElementById("undo").onclick=()=>{if(!history.length||busy)return;const h=history.pop();board=h.board;turn=h.turn;logs=h.logs;records=h.records;over=h.over;selected=-1;legal=[];if(mode==="bot"&&turn==="b"&&history.length){const h2=history.pop();board=h2.board;turn=h2.turn;logs=h2.logs;records=h2.records;over=h2.over;}render();};
 document.querySelectorAll(".tab").forEach(b=>b.onclick=()=>{mode=b.dataset.mode;document.querySelectorAll(".tab").forEach(x=>x.classList.toggle("active",x===b));document.getElementById("levelBox").classList.toggle("hidden",mode!=="bot");document.getElementById("reset").click();});
-render();
-</script>
- 
-<!-- CHESS6x10 V2.4 TEASER -->
-<style>
-#v24-teaser {
-  margin: 24px auto;
-  padding: 24px 16px;
-  max-width: 850px;
-  text-align: center;
-  color: white;
-  background: linear-gradient(135deg, #101827, #192d50, #101827);
-  border: 1px solid #d6ad55;
-  border-radius: 18px;
-  font-family: Arial, sans-serif;
-  box-shadow: 0 0 25px #d6ad5525;
-}
-#v24-teaser .coming {
-  color: #f2c96d;
-  letter-spacing: 5px;
-  font-size: 12px;
-  font-weight: bold;
-}
-#v24-teaser h1 {
-  font-size: clamp(30px, 7vw, 48px);
-  margin: 12px 0 0;
-}
-#v24-teaser .version {
-  color: #f2c96d;
-  font-size: 25px;
-  font-weight: bold;
-}
-#v24-teaser .tagline {
-  color: #cbd5e1;
-  margin: 16px 0;
-}
-#v24-teaser .date {
-  color: #f2c96d;
-  font-size: 28px;
-  font-weight: bold;
-  margin: 20px 0 8px;
-}
-#v24-teaser .spoilers {
-  display: grid;
-  grid-template-columns: repeat(auto-fit, minmax(130px, 1fr));
-  gap: 10px;
-  margin: 22px 0;
-}
-#v24-teaser .spoiler {
-  padding: 14px 8px;
-  border: 1px solid #53647e;
-  border-radius: 12px;
-  background: #ffffff0b;
-  font-size: 14px;
-}
-#v24-teaser .countdown {
-  font-size: 20px;
-  font-weight: bold;
-  color: #ffffff;
-  margin: 15px 0;
-}
-#v24-teaser .creator {
-  color: #9eabc0;
-  font-size: 11px;
-  letter-spacing: 3px;
-  margin-top: 22px;
-}
-</style>
-
-<section id="v24-teaser">
-  <div class="coming">COMING SOON</div>
-  <h1>CHESS6x10</h1>
-  <div class="version">VERSION 2.4</div>
-
-  <p class="tagline">
-    THE NEXT EVOLUTION.
-    <br>
-    Sesuatu yang baru sedang dipersiapkan...
-  </p>
-
-  <div class="spoilers">
-    <div class="spoiler">🎨<br>New Board Style</div>
-    <div class="spoiler">🧠<br>Coach Upgrade</div>
-    <div class="spoiler">🤖<br>New Bot Challenge</div>
-    <div class="spoiler">⏳<br>Time Feature</div>
-    <div class="spoiler">🎓<br>Coach Mugni Lessons</div>
-  </div>
-
-  <div class="date">30 DECEMBER 2026</div>
-  <div id="v24-countdown" class="countdown">
-    Menghitung waktu...
-  </div>
-
-  <div class="creator">CREATED BY MUGNI</div>
-</section>
-
-<script>
-(function () {
-  const target = new Date("2026-12-30T00:00:00+08:00").getTime();
-  const display = document.getElementById("v24-countdown");
-
-  function updateCountdown() {
-    const distance = target - Date.now();
-
-    if (distance <= 0) {
-      display.textContent = "V2.4 RELEASE DAY!";
-      return;
-    }
-
-    const days = Math.floor(distance / 86400000);
-    const hours = Math.floor((distance % 86400000) / 3600000);
-    const minutes = Math.floor((distance % 3600000) / 60000);
-    const seconds = Math.floor((distance % 60000) / 1000);
-
-    display.textContent =
-      days + " Hari " +
-      hours + " Jam " +
-      minutes + " Menit " +
-      seconds + " Detik";
-  }
-
-  updateCountdown();
-  setInterval(updateCountdown, 1000);
-})();
-</script>
-<!-- END CHESS6x10 V2.4 TEASER -->
-
-<!-- CHESS6x10 BIRTHDAY SPECIAL 2027 -->
-<section id="birthday-special">
-  <style>
-    #birthday-special {
-      margin: 25px auto;
-      padding: 30px 18px;
-      max-width: 850px;
-      text-align: center;
-      color: white;
-      background: linear-gradient(135deg,#160b30,#42136b,#160b30);
-      border: 2px solid #c49aff;
-      border-radius: 18px;
-      font-family: Arial,sans-serif;
-    }
-
-    #birthday-special h1 {
-      color: #ffd778;
-      font-size: clamp(25px,6vw,40px);
-    }
-
-    #birthday-special .date {
-      color: #ffd778;
-      font-size: 22px;
-      font-weight: bold;
-    }
-
-    #birthday-special .cards {
-      display: grid;
-      grid-template-columns: repeat(2,1fr);
-      gap: 12px;
-      margin: 25px 0;
-    }
-
-    #birthday-special .card {
-      background: #ffffff12;
-      border: 1px solid #bd8aff;
-      padding: 20px 8px;
-      border-radius: 12px;
-    }
-
-    #birthday-special .secret {
-      color: #d9b8ff;
-      font-size: 13px;
-    }
-
-    #birthday-special .peak {
-      background: #ffd778;
-      color: #25113c;
-      padding: 18px;
-      border-radius: 12px;
-      font-weight: bold;
-    }
-
-    @media(max-width:450px) {
-      #birthday-special .cards {
-        grid-template-columns: 1fr;
-      }
-    }
-  </style>
-
-  <p>✦ OFFICIAL EVENT SPOILER ✦</p>
-
-  <h1>🎂 BIRTHDAY SPECIAL 2027</h1>
-
-  <p>GET READY FOR SOMETHING BIG!</p>
-
-  <div class="date">01 - 31 JANUARY 2027</div>
-
-  <div class="cards">
-    <div class="card">
-      <h3>♟️ SPECIAL THEME</h3>
-      <span class="secret">??? CLASSIFIED ???</span>
-    </div>
-
-    <div class="card">
-      <h3>🏆 SPECIAL REWARD</h3>
-      <span class="secret">??? CLASSIFIED ???</span>
-    </div>
-
-    <div class="card">
-      <h3>🤖 SPECIAL CHALLENGE</h3>
-      <span class="secret">??? CLASSIFIED ???</span>
-    </div>
-
-    <div class="card">
-      <h3>👑 BIRTHDAY SURPRISE</h3>
-      <span class="secret">??? CLASSIFIED ???</span>
-    </div>
-  </div>
-
-  <div class="peak">
-    🎉 GRAND CELEBRATION
-    <h2>04 JANUARY 2027</h2>
-    THE PEAK OF THE CELEBRATION!
-  </div>
-
-  <p style="margin-top:25px;color:#d9b8ff">
-    ONE MONTH. ONE CELEBRATION.
-    ONE CHESS6x10.
-  </p>
-</section>
-<!-- END BIRTHDAY SPECIAL -->
-</body></html>
+renderLesson();renderCoachProfile();updateClocks();render();
+</script></body></html>
