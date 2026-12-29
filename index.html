@@ -254,7 +254,6 @@ document.getElementById("undo").onclick=()=>{if(!history.length||busy)return;con
 document.querySelectorAll(".tab").forEach(b=>b.onclick=()=>{mode=b.dataset.mode;document.querySelectorAll(".tab").forEach(x=>x.classList.toggle("active",x===b));document.getElementById("levelBox").classList.toggle("hidden",mode!=="bot");document.getElementById("reset").click();});
 renderLesson();renderCoachProfile();updateClocks();render();
 </script>
- 
 <!-- CHESS6x10 BIRTHDAY SPECIAL 2027 -->
 <section id="birthday-special">
 <style>
