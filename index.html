@@ -48,7 +48,14 @@ button,select{font:inherit}.tab,.action,select{border:1px solid var(--line);bord
 <div class="boardrow"><div class="ranks"><span>10</span><span>9</span><span>8</span><span>7</span><span>6</span><span>5</span><span>4</span><span>3</span><span>2</span><span>1</span></div><div id="board" class="board"></div></div>
 <div id="status" class="status">Giliran Putih</div><div id="hint" class="muted">Pilih bidak putih, lalu kotak tujuan.</div>
 <div class="controls"><button class="action secondary" id="undo">↶ Urungkan</button><button class="action secondary" id="reset">Mulai ulang</button><button class="action secondary" id="resign">🏳️ Nyerah</button><button class="action" id="analyze">🧠 Coach: Analisis</button></div>
-</div><aside><h3>Riwayat Langkah</h3><div id="log" class="log">Belum ada langkah.</div><h3>Chess Coach</h3><div id="coach" class="coach-result">Selesaikan beberapa langkah, lalu tekan Analisis untuk mendapat evaluasi.</div>
+</div><aside><h3>Riwayat Langkah</h3><div id="log" class="log">Belum ada langkah.</div><h3>♟️ Chess Coach</h3>
+<div class="level"><label for="coachSelect">Pilih Coach:</label>
+<select id="coachSelect">
+<option value="mugni">Coach Mugni — 2005 Elo · FIRST CHAMPION</option>
+<option value="queen">Coach Queen — 2378 Elo · QUEEN OF CHESS</option>
+</select></div>
+<div id="coachProfile" class="coach-result"><b>♟️ COACH MUGNI</b><p class="small">FIRST CHAMPION · 2005 ELO</p><p class="small muted">Spesialis strategi, pengembangan posisi, dan perencanaan permainan.</p></div>
+<div id="coach" class="coach-result">Pilih Coach, selesaikan beberapa langkah, lalu tekan Analisis.</div>
 <h3>🎓 Pelajaran Coach Mugni</h3><div id="lesson" class="coach-result"><b>Pelajaran 1 — Amankan Raja</b><p class="small muted">Di Chess6x10, Raja bisa ditangkap langsung. Sebelum memindahkan bidak, periksa apakah Raja sendiri berada dalam jangkauan lawan.</p><button class="action secondary" id="nextLesson">Pelajaran berikutnya →</button></div>
 <div class="level"><label for="pieceStyle">Gaya bidak:</label><select id="pieceStyle"><option value="classic">Klasik</option><option value="symbols">Simbol alternatif</option><option value="letters">Huruf</option></select></div>
 <p class="muted small">Raja harus dimakan untuk menang. Tidak ada skak atau skakmat. Prajurit promosi menjadi Knight atau Archer.</p></aside></div>
@@ -160,14 +167,29 @@ function rateMove(rec){
  return [rating,why];
 }
 function analyze(){
- const box=document.getElementById("coach");if(!records.length){box.textContent="Belum ada langkah untuk dianalisis. Mainkan beberapa langkah terlebih dahulu.";return;}
- let html=`<b>Ringkasan Coach</b><p>${records.length} langkah dianalisis. Penilaian memakai heuristik materi dan ancaman langsung sesuai aturan Chess6x10.</p>`;
+ const box=document.getElementById("coach");
+ const coach=document.getElementById("coachSelect").value;
+ const coachName=coach==="queen"?"Coach Queen":"Coach Mugni";
+ const coachStyle=coach==="queen"
+  ?"Fokus evaluasi: taktik, tekanan terhadap Raja, dan peluang kombinasi."
+  :"Fokus evaluasi: strategi, pengembangan posisi, dan perencanaan langkah.";
+ if(!records.length){box.textContent=`${coachName}: belum ada langkah untuk dianalisis. Mainkan beberapa langkah terlebih dahulu.`;return;}
+ let html=`<b>Ringkasan ${coachName}</b><p>${coachStyle}</p><p>${records.length} langkah dianalisis. Penilaian memakai heuristik materi dan ancaman langsung sesuai aturan Chess6x10.</p>`;
  records.forEach((rec,i)=>{const [rating,why]=rateMove(rec);html+=`<div class="coach-result"><span class="pill">${rating}</span><b>${i+1}. ${rec.side==="w"?"Putih":"Hitam"}: ${rec.notation}</b><div class="small muted">${why}</div></div>`;});
  const best=allMoves(board,turn).map(([f,t])=>{const {board:nb,captured}=applyTo(board,f,t,turn);const [r]=rc(t);if(nb[t].toUpperCase()==="P"&&((turn==="w"&&r===0)||(turn==="b"&&r===9)))nb[t]=turn==="w"?"N":"n";return {f,t,score:capt.toUpperCase()===(turn==="w"?"k":"K")?99999:evaluate(nb)*(turn==="b"?1:-1)};}).sort((a,b)=>b.score-a.score)[0];
  if(best)html+=`<div class="coach-result"><b>💡 Kandidat langkah berikutnya:</b><br>${coord(best.f)} → ${coord(best.t)}<div class="small muted">Saran sederhana berdasarkan nilai materi; bukan jaminan langkah terbaik secara strategis.</div></div>`;
  box.innerHTML=html;
 }
 document.getElementById("analyze").onclick=analyze;
+document.getElementById("coachSelect").onchange=()=>{
+ const queen=document.getElementById("coachSelect").value==="queen";
+ document.getElementById("coachProfile").innerHTML=queen
+  ?'<b>👑 COACH QUEEN</b><p class="small">QUEEN OF CHESS · 2378 ELO</p><p class="small muted">Spesialis taktik, tekanan posisi, dan pencarian peluang kombinasi.</p>'
+  :'<b>♟️ COACH MUGNI</b><p class="small">FIRST CHAMPION · 2005 ELO</p><p class="small muted">Spesialis strategi, pengembangan posisi, dan perencanaan permainan.</p>';
+ document.getElementById("coach").textContent=queen
+  ?"Coach Queen siap menganalisis permainanmu."
+  :"Coach Mugni siap menganalisis permainanmu.";
+};
 document.getElementById("pieceStyle").onchange=render;
 document.getElementById("reset").onclick=()=>{stopClock();board=initial.slice();turn="w";selected=-1;legal=[];history=[];logs=[];records=[];over=false;busy=false;clocks={w:clockStart,b:clockStart};clockStarted=false;clockSide="w";document.getElementById("coach").textContent="Selesaikan beberapa langkah, lalu tekan Analisis untuk mendapat evaluasi.";render();};
 document.getElementById("undo").onclick=()=>{if(!history.length||busy)return;const h=history.pop();board=h.board;turn=h.turn;logs=h.logs;records=h.records;over=h.over;selected=-1;legal=[];if(mode==="bot"&&turn==="b"&&history.length){const h2=history.pop();board=h2.board;turn=h2.turn;logs=h2.logs;records=h2.records;over=h2.over;}render();};
